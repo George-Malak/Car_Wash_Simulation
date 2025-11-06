@@ -11,18 +11,18 @@ public class Car extends Thread {
     @Override
     public void run() {
         try {
-            System.out.println(this.carName + " is trying to enter the waiting area.");
+            System.out.println(this.carName + "Arrived");
             // Try to enter the waiting area
             // If waiting area is full, wait until there is space
             st.waiting.P();
 
-            System.out.println(this.carName + " has entered the waiting area.");
+            System.out.println(this.carName + "Arrived and waiting.");
             // Add the car to the queue
             // Block access to the queue
-            synchronized (st.mutex) {
+            synchronized (this.st.mutex) {
                 // Add car to the queue
                 st.queue.offer(this.carName);
-                    System.out.println(carName + " enters the queue. Queue size is now " + this.st.queue.size());
+                    System.out.println(this.carName + " Added to queue.");
                     // Notify pumps that a car is available
                     st.remaining.V();
             }
