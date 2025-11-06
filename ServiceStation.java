@@ -94,7 +94,6 @@ public class ServiceStation {
         }
     }
 
-    /** Pump thread: takes cars from queue and services them */
     static class Pump extends Thread {
         private final ServiceStation station;
         private final int id;
