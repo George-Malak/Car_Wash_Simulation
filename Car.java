@@ -22,7 +22,9 @@ public class Car extends Thread {
             synchronized (st.mutex) {
                 // Add car to the queue
                 st.queue.offer(this.carName);
-                System.out.println(carName + "enters the queue. Queue size is now" + this.st.queue.size());
+                    System.out.println(carName + " enters the queue. Queue size is now " + this.st.queue.size());
+                    // Notify pumps that a car is available
+                    st.remaining.V();
             }
 
         } catch (Exception e) {

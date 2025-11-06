@@ -14,7 +14,8 @@ public class Semaphore {
         if (value < 0) {
             try {
                 wait();
-            } catch (InterruptedException _) {
+            } catch (InterruptedException ignored) {
+                // preserve behavior: ignore interrupt while waiting
             }
         }
     }
