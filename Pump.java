@@ -31,7 +31,12 @@ public class Pump extends Thread {
             }
 
             if (car == null) {
-                // spurious, continue
+                // no car available right now
+                // if station has been signalled to stop, exit loop
+                if (!station.isRunning()) {
+                    break;
+                }
+                // otherwise treat as spurious wakeup
                 System.out.println(getName() + ": no car found (spurious)");
                 continue;
             }
@@ -72,5 +77,8 @@ public class Pump extends Thread {
                 station.done.countDown();
             }
         }
+
+        // exiting pump
+        System.out.println(getName() + ": shutting down");
     }
 }
