@@ -33,7 +33,7 @@ public class ServiceStation {
 
         ServiceStation station = new ServiceStation(waiting_capacity, pumps_capacity);
         for (int i = 0; i < 1000; ++i) {
-           new Car("C" + i, station).start();
+           new Car("Car " + i, station).start();
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException _) {
